@@ -1,4 +1,4 @@
-# ✈️ Airline Route Finder
+# ✈️ Shortest Airline Route
 
 This project helps users find the **shortest flight route between two airports** using **Dijkstra’s Algorithm**.  
 It also visualizes the path on a **world map** with great-circle routes.  
