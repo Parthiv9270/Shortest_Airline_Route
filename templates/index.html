@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flight Route Finder</title>
+  <style>
+    /* General Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Container */
+    body {
+      background: linear-gradient(to right, #74ebd5, #acb6e5);
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .container {
+      flex: 1;
+      max-width: 800px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0px 8px 20px rgba(0,0,0,0.1);
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+    header p {
+      font-size: 1rem;
+      color: #666;
+    }
+
+    /* Form */
+    .form-section {
+      margin-bottom: 30px;
+    }
+    .route-form {
+      display: grid;
+      gap: 20px;
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+    }
+    .input-group label {
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+    .input-group input {
+      padding: 10px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .input-group input:focus {
+      border-color: #74ebd5;
+      outline: none;
+    }
+
+    /* Button */
+    .btn {
+      padding: 12px;
+      background: #4facfe;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .btn:hover {
+      background: #00c6ff;
+    }
+
+    /* Output Section */
+    .output-section {
+      margin-top: 20px;
+    }
+    .result-card, .error-card {
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 15px;
+    }
+    .result-card {
+      background: #e3fcef;
+      border-left: 5px solid #2ecc71;
+    }
+    .error-card {
+      background: #ffe3e3;
+      border-left: 5px solid #e74c3c;
+      color: #c0392b;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 15px;
+      font-size: 0.9rem;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🌍 Flight Route Finder</h1>
+      <p>Find the shortest path between two airports using Dijkstra’s algorithm</p>
+    </header>
+
+    <!-- Input Form -->
+    <section class="form-section">
+      <form action="/process_form" method="POST" class="route-form">
+        <div class="input-group">
+          <label for="source_airport">Source Airport</label>
+          <input type="text" name="source_airport" id="source_airport" placeholder="e.g. JFK Airport" required>
+        </div>
+        <div class="input-group">
+          <label for="destination_airport">Destination Airport</label>
+          <input type="text" name="destination_airport" id="destination_airport" placeholder="e.g. Heathrow Airport" required>
+        </div>
+        <button type="submit" class="btn">Find Route ✈️</button>
+      </form>
+    </section>
+
+    <!-- Output Section -->
+    <section class="output-section">
+      {% if output_data %}
+        <div class="result-card">
+          <h2>Result</h2>
+          <p>{{ output_data }}</p>
+        </div>
+      {% endif %}
+
+      {% if error_message %}
+        <div class="error-card">
+          <p>{{ error_message }}</p>
+        </div>
+      {% endif %}
+    </section>
+  </div>
+
+</body>
+</html>
+
+
+
